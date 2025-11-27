@@ -1,0 +1,12 @@
+Am_Exception_FatalError: License error - license domain does not match your domain (in.!=toolsbysoftpool.in)<br />
+at https://in./<br />
+ref from <br><a href='/admin-license'>If you are the site administrator, click this link to fix</a> in /home/u424281975/domains/toolsbysoftpool.in/public_html/app/library/Am/License.php(19) : eval()'d code(1) : eval()'d code:473
+Stack trace:
+#0 /home/u424281975/domains/toolsbysoftpool.in/public_html/app/library/Am/License.php(19) : eval()'d code(1) : eval()'d code(122): amember_get_iconf_r()
+#1 /home/u424281975/domains/toolsbysoftpool.in/public_html/app/library/Am/App.php(992): Am_License->init()
+#2 /home/u424281975/domains/toolsbysoftpool.in/public_html/app/library/Am/App.php(917): Am_App->initTranslate()
+#3 /home/u424281975/domains/toolsbysoftpool.in/public_html/app/bootstrap.php(20): Am_App->bootstrap()
+#4 /home/u424281975/domains/toolsbysoftpool.in/public_html/app/index.php(91): require_once('/home/u42428197...')
+#5 {main}:License error - license domain does not match your domain (in.!=toolsbysoftpool.in)<br />
+at https://in./<br />
+ref from <br><a href='/admin-license'>If you are the site administrator, click this link to fix</a>

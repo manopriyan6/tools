@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html class=" ">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?php p(isset($meta_title) ? $meta_title : $title) ?></title>
+    <?php $this->printLayoutHead(); ?>
+
+    <link rel="stylesheet" href="<?php p($this->_scriptCss("style.min.css")); ?>?v=1">
+    <link rel="stylesheet" href="<?php p($this->_scriptCss("jquery.mCustomScrollbar.min.css")); ?>">
+    <link rel="stylesheet" href="<?php p($this->_scriptCss("waves.min.css")); ?>">
+    <link rel="stylesheet" href="<?php p($this->_scriptCss("sweetalert.css")); ?>">
+
+    <!-- SPLIT-LAYOUT + DARK THEME -->
+    <style>
+        :root{
+            --bg-black: #000000;
+            --panel-dark: #070707;
+            --card-bg: #0f0f0f;
+            --accent: #f1c40f;
+            --muted: #c9b57b;
+            --card-inner: #faf8f6;
+            --error: #c0392b;
+        }
+
+        html,body{ height:100%; margin:0; background:var(--bg-black); font-family: "Helvetica Neue", Arial, sans-serif; color:var(--muted); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+
+        /* --- Split container: left image, right form --- */
+        .split-wrap {
+            display:flex;
+            min-height:100vh;
+            align-items:stretch;
+        }
+
+        /* Left panel: background image, logo, tagline */
+        .left-panel {
+            width:48%;
+            min-width:320px;
+            position:relative;
+            background-image: url('https://we1upbab9l.ufs.sh/f/35sG4ytY8WCB73y5NDb3Sbuhil5ZzyA8VnPLwI0gHmatckK2');
+            background-size:cover;
+            background-position:center center;
+            display:flex;
+            flex-direction:column;
+            justify-content:space-between;
+            padding:28px;
+            box-sizing:border-box;
+        }
+
+        /* logo in top-left inside left panel */
+        .left-panel .brand {
+            width:160px;
+            height: auto;
+            background-image: url('https://we1upbab9l.ufs.sh/f/35sG4ytY8WCBxTzcCxuXjIHenTLRuo6EUAVald4gPvK2t0hB');
+            background-repeat:no-repeat;
+            background-size:contain;
+            background-position:left top;
+            margin-left:4px;
+            margin-top:4px;
+        }
+
+        /* bottom tagline area */
+        .left-panel .tagline {
+            color: #fff;
+            font-weight:700;
+            font-size:34px;
+            line-height:1.05;
+            text-shadow: 0 4px 18px rgba(0,0,0,0.6);
+            margin-left:8px;
+            margin-bottom:24px;
+            max-width:85%;
+        }
+        .left-panel .tagline strong { color: #fff; }
+
+        /* right panel: center the invoice box vertically */
+        .right-panel {
+            width:52%;
+            min-width:320px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.98), rgba(10,10,10,0.98));
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:48px 36px;
+            box-sizing:border-box;
+        }
+
+        /* Keep your invoice-box but restyle for dark + yellow accents */
+        .invoice-box {
+            width:100%;
+            max-width:720px;
+            background: transparent;
+            padding: 0; /* inner .inside holds card */
+            box-sizing:border-box;
+        }
+
+        .inside {
+            background: #faf8f6; /* the inner card (keeps form contrast) */
+            border-radius: 10px;
+            padding: 34px 44px;
+            color: #222;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+            border: 1px solid rgba(241,196,15,0.06);
+        }
+
+        .title {
+            text-align:center;
+            font-size:28px;
+            color: var(--accent);
+            margin-bottom:6px;
+            font-weight:800;
+        }
+
+        .frm-title {
+            text-align:center;
+            color:#9a7b0a;
+            margin-bottom:28px;
+            font-weight:600;
+        }
+
+        /* Inputs - dark inputs to match design in screenshot */
+        input, select, textarea {
+            width:100%;
+            padding:12px 14px;
+            border-radius:8px;
+            border:2px solid #0b0b0b;
+            background: linear-gradient(180deg,#121212,#0b0b0b);
+            color: #f1d86b;
+            box-shadow: inset 0 2px 0 rgba(255,255,255,0.02);
+            font-size:14px;
+            box-sizing:border-box;
+        }
+
+        input::placeholder { color: rgba(241,196,15,0.5); }
+
+        /* make labels readable when form content outputs labels in markup */
+        label, .label {
+            color:#333;
+            font-weight:700;
+            display:block;
+            margin-bottom:6px;
+        }
+
+        /* Radio checked border (keeping your original class but with new color) */
+        .radio.am-el-checked {
+            border: 3px solid var(--accent);
+            background: #0b0b0b;
+        }
+
+        /* Error message styling inside the form (keep contrast) */
+        .am-error, .error {
+            color: #c0392b;
+            font-size:13px;
+            margin-top:8px;
+        }
+
+        /* Buttons */
+        button, .btn {
+            display:inline-block;
+            background: linear-gradient(180deg,var(--accent), #f7d358);
+            color:#0b0b0b;
+            padding:10px 22px;
+            border-radius:10px;
+            border:none;
+            font-weight:700;
+            cursor:pointer;
+            box-shadow: 0 10px 30px rgba(241,196,15,0.12);
+        }
+
+        button:hover, .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Flash messages */
+        .am-flash-content {
+            background:#111;
+            color:var(--accent);
+            border:1px solid rgba(241,196,15,0.12);
+            padding:10px 12px;
+            border-radius:8px;
+        }
+
+        /* Scrollbar and small tweaks */
+        ::-webkit-scrollbar { height:10px; width:10px; }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius:10px; }
+
+        /* Responsive: stack on small screens, show image first then form */
+        @media (max-width: 900px) {
+            .split-wrap { flex-direction:column; }
+            .left-panel, .right-panel { width:100%; min-width:0; }
+            .left-panel { min-height:36vh; padding:18px; background-position: center center; }
+            .left-panel .tagline { font-size:22px; margin-bottom:12px; max-width:100%; }
+            .right-panel { padding:22px; }
+            .inside { padding:20px; border-radius:8px; }
+        }
+
+        /* Super small screens: reduce paddings */
+        @media (max-width:420px){
+            .left-panel .brand { width:120px; }
+            .left-panel .tagline { font-size:18px; }
+            .inside { padding:16px; }
+        }
+    </style>
+</head>
+<body class="am-page-signup am-page-signup-default">
+
+<!-- Split layout wrapper -->
+<div class="split-wrap">
+
+    <!-- LEFT: image + logo + tagline -->
+    <aside class="left-panel" role="presentation" aria-hidden="false">
+        <!-- logo placed top-left over the image -->
+        <div class="brand" aria-hidden="true"></div>
+
+        <!-- optional small text in top-right if needed
+             you can remove or place additional links here -->
+        <div style="height:1px;"></div>
+
+        <!-- bottom-left tagline similar to the screenshot -->
+        <div class="tagline">
+            Be a Part of<br><strong>Something Beautiful</strong>
+        </div>
+    </aside>
+
+    <!-- RIGHT: your original container (form) unchanged except styling -->
+    <main class="right-panel" role="main">
+        <div class="col-12">
+            <div class="invoice-box">
+                <div class="inside">
+                    <div class="title" style="text-align: center;font-size: 30px;"><strong>toolsbysoftpool.in</strong></div>
+                    <div class="frm-title" style="text-align: center;padding: 15px 0px 40px 0px;">Register</div>
+
+                    <!-- *** KEEPING YOUR DYNAMIC FORM CONTENT AS-IS *** -->
+                    <?php echo $content ?>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+</div>
+
+<script type="text/am-vars">{"script-replaced-_login":"1","showRecaptcha":false,"recaptchaPublicKey":null}</script>
+<div id="am-flash" class="am-flash">
+    <div class="am-flash-mask"></div>
+    <div class="am-flash-content"></div>
+</div>
+<script src="<?php p($this->_scriptJs("bootstrap.min.js")); ?>" type="text/javascript"></script>
+<script src="<?php p($this->_scriptJs("jquery.mCustomScrollbar.concat.min.js")); ?>" type="text/javascript"></script>
+<script src="<?php p($this->_scriptJs("nprogress.js")); ?>" type="text/javascript"></script>
+<script src="<?php p($this->_scriptJs("sweetalert.min.js")); ?>" type="text/javascript"></script>
+<script src="<?php p($this->_scriptJs("waves.min.js")); ?>" type="text/javascript"></script>
+<script src="<?php p($this->_scriptJs("main.min.js")); ?>" type="text/javascript"></script>
+</body>
+</html>
